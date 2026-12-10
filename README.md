@@ -2,6 +2,14 @@
   <img src="core/src/main/resources/assets/kyvero/wordmark.png" alt="KYVERO" width="640">
 </h1>
 
+<p align="center">
+  <a href="https://github.com/Vistralyx/kyvero/blob/main/branding/gallery/kyvero-hud-gameplay.mp4"><img src="branding/link-hud-demo.png" alt="Watch the HUD demo" height="21"></a> <a href="https://github.com/Vistralyx/kyvero/blob/main/docs/first-addon.md"><img src="branding/link-addon-guide.png" alt="Read the addon guide" height="21"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Vistralyx/kyvero/issues/new?template=bug_report.yml"><img src="branding/link-report-a-bug.png" alt="Report a KYVERO bug" height="21"></a> <a href="https://modrinth.com/mod/kyvero"><img src="branding/link-modrinth-page.png" alt="KYVERO on Modrinth" height="21"></a>
+</p>
+
 <img src="core/src/main/resources/assets/kyvero/mod-icon.png" alt="KYVERO Core mod icon" width="106" align="right">
 
 **Your mods. Your menu.** · [Deutsch](README.de.md) · [Get KYVERO 0.1.2](https://github.com/Vistralyx/kyvero/releases/tag/v0.1.2) · [Build your first add-on](docs/first-addon.md)
