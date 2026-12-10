@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="core/src/main/resources/assets/kyvero/wordmark.png" alt="KYVERO" width="640">
+  <img src="kyvero-wordmark.png" alt="KYVERO" width="640">
 </h1>
 
 <p align="center">
