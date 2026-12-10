@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "kyvero",
+  "version": "${version}",
+  "name": "KYVERO Core",
+  "description": "Your mods. Your menu. A client-side module menu and SDK for integrated Fabric mods.",
+  "authors": ["KYVERO contributors"],
+  "license": "MIT",
+  "icon": "assets/kyvero/mod-icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.kyvero.client.KyveroClient"]
+  },
+  "mixins": ["kyvero.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-api": ">=${fabric_api}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
+  }
+}

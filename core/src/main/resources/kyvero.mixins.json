@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.kyvero.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["KeyboardInputMixin", "MouseInputMixin", "GuiGraphicsAccess"],
+  "injectors": { "defaultRequire": 1 }
+}

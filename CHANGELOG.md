@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 · Preview / Vorabversion
+
+- Improved menu text rendering and clipping across Minecraft GUI scales. The Modules page keeps its heading and search visible in smaller windows.
+- Restyled the sidebar and module cards, and switched the built-in themes and Preset artwork to the blue KYVERO palette. The update carries forward existing profiles and custom colors.
+- Schrift und Textgrenzen bei verschiedenen Minecraft-GUI-Skalierungen verbessert. Die Modulübersicht zeigt Titel und Suche auch in kleinen Fenstern.
+- Navigation und Modulkarten überarbeitet. Standardpaletten und Preset-Grafik nutzen jetzt die blauen KYVERO-Farben. Bestehende Profile und eigene Farben bleiben erhalten.
+
 ## 0.1.1 · Preview / Vorabversion
 
 - Added the shared HUD editor, Minecraft registry/slot/range settings, scoped server and world profile rules, the Developer panel and versioned module services.

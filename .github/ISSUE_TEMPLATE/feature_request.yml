@@ -1,0 +1,22 @@
+name: Feature request / Funktionswunsch
+description: Describe a change to the menu, SDK or template.
+labels: []
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Area
+      options:
+        - Core menu
+        - Public API
+        - Preset and SDK
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to achieve?
+      description: Describe the use case and how the change should behave.
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+{
+  "projects": {
+    "core": {
+      "title": "KYVERO Core",
+      "project_type": "mod",
+      "license_id": "MIT",
+      "categories": ["utility", "library"],
+      "additional_categories": [],
+      "required_dependency_keys": ["fabricApiProjectId"]
+    },
+    "preset": {
+      "title": "KYVERO Preset",
+      "project_type": "mod",
+      "license_id": "MIT",
+      "categories": ["utility"],
+      "additional_categories": [],
+      "required_dependency_keys": ["fabricApiProjectId", "coreVersionIdsByMinecraft"]
+    }
+  },
+  "version_defaults": {
+    "version_type": "alpha",
+    "loaders": ["fabric"],
+    "environment": "client_only",
+    "featured": false
+  },
+  "minecraft_version_candidates": ["1.21.11", "26.1", "26.2", "26.3"]
+}

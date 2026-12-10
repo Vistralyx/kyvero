@@ -1,0 +1,7 @@
+# HUD widgets and Minecraft selectors
+
+Register a `HudWidget` with `registry.registerHudWidget(moduleId, widget)` in the provider, after registering its module. Give it a stable local ID, intrinsic size in Minecraft GUI units, a default `HudPlacement` and optional inert `HudWidget.PreviewText` entries. Use `scope.onHudWidget(widget.id(), callback)` in the feature's activation. The callback draws in widget-local coordinates and runs only during an active scope. The editor draws the declared sample text without running the module, including from the title screen. Legacy `scope.onHud(callback)` draws in full-screen coordinates.
+
+The Preset and [StatusProvider.java](../examples/StatusProvider.java) contain both registration and live drawing. Use the context's current values for settings. For a live profile switch, leave position and visibility to Core, and keep gameplay resources scoped so they can be released before a new activation.
+
+`Setting.item`, `block`, `blocks`, `entity`, `hotbarSlot`, `inventorySlot`, `registryFilter`, and `range` have Core-provided editors. Persist stable namespaced identifiers like `minecraft:compass`. The user may keep an ID while that registry entry is absent, so guard registry lookup before using it. `RegistryFilter` carries separate `include` and `exclude` lists. `NumericRange` carries `minimum` and `maximum`. Slots are zero-based, with hotbar 0–8 and player inventory 0–35. The standalone Preset includes one example of each.

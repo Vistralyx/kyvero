@@ -1,0 +1,35 @@
+def matrix = new Properties()
+def matrixFile = new File(settingsDir, 'versions.properties')
+if (!matrixFile.isFile()) {
+    matrixFile = new File(settingsDir, 'preset-template/versions.properties')
+}
+matrixFile.withInputStream { matrix.load(it) }
+
+def minecraft = providers.gradleProperty('minecraft').getOrElse('1.21.11')
+def supported = matrix.stringPropertyNames().findAll { it.endsWith('.loom') }
+    .collect { it.substring(0, it.length() - '.loom'.length()) }.sort()
+if (!(minecraft in supported)) {
+    throw new GradleException("Unsupported Minecraft target '${minecraft}'. Choose ${supported.join(', ')}.")
+}
+
+def remap = matrix.getProperty("${minecraft}.remap").toBoolean()
+def loom = matrix.getProperty("${minecraft}.loom")
+def pluginId = remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+dependencyResolutionManagement {
+    versionCatalogs {
+        create('libs') {
+            plugin('loom', pluginId).version(loom)
+        }
+    }
+}
+
+gradle.beforeProject { project ->
+    project.ext.kyveroTarget = [
+        minecraft: minecraft,
+        java: matrix.getProperty("${minecraft}.java").toInteger(),
+        loom: loom,
+        loader: matrix.getProperty("${minecraft}.loader"),
+        fabricApi: matrix.getProperty("${minecraft}.fabricApi"),
+        remap: remap
+    ].asImmutable()
+}

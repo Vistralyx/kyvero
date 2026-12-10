@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "${addon_id}",
+  "version": "${addon_version}",
+  "name": "${addon_name}",
+  "description": "A starter add-on demonstrating KYVERO module registration, persistent settings, HUD and function keys.",
+  "authors": ["${addon_author}"],
+  "license": "MIT",
+  "icon": "assets/kyvero_preset/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "kyvero:module_provider": ["${addon_provider}"]
+  },
+  "depends": {
+    "kyvero": "${kyvero}",
+    "fabricloader": "${loader}",
+    "fabric-api": "${fabric_api}",
+    "minecraft": "${minecraft}",
+    "java": "${java}"
+  }
+}

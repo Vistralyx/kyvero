@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="62" viewBox="0 0 590 62" role="img" aria-labelledby="title description">
+  <title id="title">KYVERO Preset</title>
+  <desc id="description">Custom KYVERO lettering with a secondary Preset wordmark.</desc>
+  <g transform="translate(0 5)"><g fill="none" stroke="#0D2030" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel">
+    <path transform="translate(0 0)" d="M4 4V48 M42 4L4 34 M21 21L44 48"/>
+    <path transform="translate(55 0)" d="M4 4L24 25L44 4 M24 25V48"/>
+    <path transform="translate(111 0)" d="M4 4L25 48H28L49 4"/>
+    <path transform="translate(172 0)" d="M42 4H4V48H42 M4 25H35"/>
+    <path transform="translate(227 0)" d="M4 48V4H34L42 11V20L34 27H4 M26 27L45 48"/>
+    <path transform="translate(285 0)" d="M15 4H39L48 13V38L38 48H14L4 38V14Z"/>
+  </g></g>
+  <path d="M365 7V53" stroke="#006C99" stroke-width="2"/>
+  <g transform="translate(387 12) scale(.68)"><g fill="none" stroke="#006C99" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel">
+    <path transform="translate(0 0)" d="M4 48V4H34L42 12V21L34 29H4"/>
+    <path transform="translate(51 0)" d="M4 48V4H34L42 11V20L34 27H4 M26 27L45 48"/>
+    <path transform="translate(105 0)" d="M42 4H4V48H42 M4 25H35"/>
+    <path transform="translate(156 0)" d="M42 4H14L4 12V20L12 26H34L42 33V40L33 48H4"/>
+    <path transform="translate(207 0)" d="M42 4H4V48H42 M4 25H35"/>
+    <path transform="translate(258 0)" d="M4 4H47 M25.5 4V48"/>
+  </g></g>
+</svg>

@@ -1,0 +1,147 @@
+plugins {
+    alias(libs.plugins.loom)
+    id 'maven-publish'
+}
+
+def target = kyveroTarget
+def projectVersion = providers.gradleProperty('kyvero_version').get()
+group = 'dev.kyvero'
+version = "${projectVersion}-mc${target.minecraft}"
+base.archivesName = 'kyvero-core'
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['api/src/main/java', 'core/src/main/java', "core/src/mc${target.minecraft}/java"]
+        if (!target.remap) {
+            java.srcDir 'core/src/modern/java'
+        }
+        if (target.minecraft in ['26.1', '26.2']) {
+            java.srcDir 'core/src/blaze-extractor/java'
+        }
+        resources.srcDirs = ['core/src/main/resources', "core/src/mc${target.minecraft}/resources"]
+    }
+    test {
+        java.srcDirs = ['core/src/test/java']
+        resources.srcDirs = ['core/src/test/resources']
+    }
+}
+
+loom {
+    runs {
+        client {
+            runDir "run/mc${target.minecraft}"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${target.minecraft}"
+    if (target.remap) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${target.loader}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabricApi}"
+    } else {
+        implementation "net.fabricmc:fabric-loader:${target.loader}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${target.fabricApi}"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = target.java
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('processResources') {
+    def metadata = [
+        version: projectVersion,
+        minecraft: target.minecraft,
+        java: target.java,
+        loader: target.loader,
+        fabric_api: target.fabricApi
+    ]
+    inputs.properties(metadata)
+    filesMatching('fabric.mod.json') {
+        expand(metadata)
+    }
+}
+
+tasks.named('jar') {
+    from('LICENSE') { rename { 'LICENSE_KYVERO' } }
+}
+
+def coreSelfTest = tasks.register('coreSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks Core lifecycle, persistence and search without launching Minecraft.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.kyvero.core.CoreSelfTest'
+}
+
+tasks.named('check') {
+    dependsOn coreSelfTest
+}
+
+tasks.named('test') {
+    // CoreSelfTest is a standalone entry point and does not use a test engine.
+    failOnNoDiscoveredTests = false
+}
+
+def sdkJar = tasks.register('sdkJar', Jar) {
+    dependsOn tasks.named('compileJava')
+    archiveBaseName = 'kyvero-api'
+    from(sourceSets.main.output.classesDirs) {
+        include 'dev/kyvero/api/**'
+    }
+    from('LICENSE') { rename { 'LICENSE_KYVERO' } }
+    manifest {
+        attributes(
+            'Implementation-Title': 'KYVERO API',
+            'Implementation-Version': projectVersion,
+            'Minecraft-Version': target.minecraft,
+            'Java-Major-Version': target.java,
+            'Minecraft-Mappings': 'none (Minecraft-independent API)'
+        )
+    }
+}
+
+def sdkSources = tasks.register('sdkSourcesJar', Jar) {
+    archiveBaseName = 'kyvero-api'
+    archiveClassifier = 'sources'
+    from('api/src/main/java') { include 'dev/kyvero/api/**' }
+    from('LICENSE') { rename { 'LICENSE_KYVERO' } }
+}
+
+publishing {
+    publications {
+        sdk(MavenPublication) {
+            artifactId = 'kyvero-api'
+            artifact sdkJar
+            artifact sdkSources
+            pom {
+                name = 'KYVERO API'
+                description = "Compile-only SDK for KYVERO ${projectVersion} and Minecraft ${target.minecraft} (Java ${target.java})."
+                licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/license/mit'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'kyveroSdk'
+            url = uri(providers.gradleProperty('kyveroSdkOutput').getOrElse(layout.buildDirectory.dir('sdk-maven').get().asFile.path))
+        }
+    }
+}

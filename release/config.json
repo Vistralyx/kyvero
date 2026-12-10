@@ -1,0 +1,29 @@
+{
+  "releaseVersion": "0.1.2",
+  "publicationState": "local-preview",
+  "github": {
+    "owner": "Vistralyx",
+    "repository": "kyvero",
+    "repositorySlugCandidate": "kyvero",
+    "presetRepositorySlugCandidate": "kyvero-preset",
+    "projectUrl": "https://github.com/Vistralyx/kyvero",
+    "issuesUrl": "https://github.com/Vistralyx/kyvero/issues",
+    "documentationUrl": "https://github.com/Vistralyx/kyvero/blob/main/docs/first-addon.md",
+    "presetTemplateUrl": "https://github.com/Vistralyx/kyvero/releases/download/v0.1.2/kyvero-preset-template-0.1.2.zip"
+  },
+  "modrinth": {
+    "coreSlugCandidate": "kyvero",
+    "coreProjectId": null,
+    "presetSlugCandidate": "kyvero-preset",
+    "presetProjectId": null,
+    "fabricApiProjectId": "P7dR8mSH",
+    "coreVersionIdsByMinecraft": {
+      "1.21.11": null,
+      "26.1": null,
+      "26.2": null,
+      "26.3": null
+    },
+    "requiresAIDisclosure": true,
+    "publicListingReady": false
+  }
+}

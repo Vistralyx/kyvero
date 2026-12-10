@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="62" viewBox="0 0 352 62" role="img" aria-labelledby="title description">
+  <title id="title">KYVERO</title>
+  <desc id="description">Custom geometric KYVERO lettering.</desc>
+  <g transform="translate(0 5)"><g fill="none" stroke="#ECF8FF" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel">
+    <path transform="translate(0 0)" d="M4 4V48 M42 4L4 34 M21 21L44 48"/>
+    <path transform="translate(55 0)" d="M4 4L24 25L44 4 M24 25V48"/>
+    <path transform="translate(111 0)" d="M4 4L25 48H28L49 4"/>
+    <path transform="translate(172 0)" d="M42 4H4V48H42 M4 25H35"/>
+    <path transform="translate(227 0)" d="M4 48V4H34L42 11V20L34 27H4 M26 27L45 48"/>
+    <path transform="translate(285 0)" d="M15 4H39L48 13V38L38 48H14L4 38V14Z"/>
+  </g></g>
+</svg>

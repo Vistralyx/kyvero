@@ -1,0 +1,55 @@
+name: Create GitHub prerelease draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_run_id:
+        description: Run ID of a verified Prepare release package workflow
+        required: true
+        type: string
+      release_tag:
+        description: Existing Git tag for the package
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    environment: release
+    steps:
+      - name: Confirm that the package belongs to the release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE_RUN_ID: ${{ inputs.package_run_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          [[ "$PACKAGE_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+          metadata=$(gh api "repos/$GH_REPO/actions/runs/$PACKAGE_RUN_ID")
+          jq -e '.path == ".github/workflows/release-package.yml" and .conclusion == "success"' <<< "$metadata"
+          tag_commit=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          [[ "$(jq -r .head_sha <<< "$metadata")" == "$tag_commit" ]]
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: kyvero-release-package
+          path: release-assets
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.package_run_id }}
+      - name: Verify the release package
+        working-directory: release-assets
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Create the draft
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ secrets.KYVERO_RELEASE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release create --verify-tag --draft --prerelease --title "KYVERO ${RELEASE_TAG}" \
+            --notes "KYVERO Core, Preset and developer downloads. Review the release notes before publication." \
+            "$RELEASE_TAG" mods/*.jar ./*.zip SHA256SUMS.txt

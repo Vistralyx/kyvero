@@ -1,48 +1,56 @@
 <h1 align="center">
-  <img src="kyvero-wordmark.png" alt="KYVERO" width="640">
+  <img src="core/src/main/resources/assets/kyvero/wordmark.png" alt="KYVERO" width="640">
 </h1>
 
-<img src="kyvero-mod-icon.png" alt="KYVERO Core Fabric mod icon" width="112" align="right">
+<img src="core/src/main/resources/assets/kyvero/mod-icon.png" alt="KYVERO Core mod icon" width="106" align="right">
 
-**Your mods. Your menu.**
+**Your mods. Your menu.** · [Deutsch](README.de.md) · [Get KYVERO 0.1.2](https://github.com/Vistralyx/kyvero/releases/tag/v0.1.2) · [Build your first add-on](docs/first-addon.md)
 
-KYVERO is a client-side Fabric menu for Minecraft Java Edition. Core starts with an empty module library. Compatible add-ons get their own cards, settings, and on/off switches. The optional KYVERO Preset is a developer example with a configurable HUD widget.
+KYVERO is a client-side Fabric menu for Minecraft Java Edition. **Core** gives compatible add-ons their own module entries, settings and on/off switches. **Preset** is the optional example module with a configurable HUD and test shortcut. The **Preset Template** is the starter project for building your own add-on.
 
-**[Get KYVERO 0.1.1](https://github.com/Vistralyx/kyvero/releases/tag/v0.1.1)** · **[Download the complete source](https://github.com/Vistralyx/kyvero/releases/download/v0.1.1/kyvero-source-0.1.1.zip)** · [Changelog](CHANGELOG.md)
+Open **HUD editor** to arrange an add-on's declared widgets and **Profiles → Automatic profiles** to link a server or world. **Developer** shows runtime state, service requirements and a copyable diagnostic preview. The updated Preset demonstrates Minecraft selectors, a movable HUD and a versioned service.
 
-## What you can do
+**New in 0.1.2** · Cleaner menu text at different GUI scales, a more compact sidebar and refreshed module cards. The built-in themes now use cyan and blue. Existing profiles, layout preferences and custom colors are preserved.
 
-- Arrange and scale add-on HUD widgets. Optional snapping, locking, visibility, and placement are stored per profile.
-- Search Minecraft and modded items, blocks, and entities by name or ID. KYVERO preserves selections when a referenced mod is absent.
-- Link profiles to servers or local worlds, with a manual override.
-- Inspect module state, services, and recent errors in the developer panel, and preview diagnostics before copying them locally.
+| Download | What it does |
+| --- | --- |
+| **Core** | The menu, profiles and HUD editor for compatible Fabric add-ons. |
+| **Preset** | An optional example module with settings and a movable HUD. Install it alongside Core. |
+| **Preset Template** | The Java starter project and SDK for creating a separate add-on. |
 
 ## Install
 
-Choose the release files for your exact game version. Install Fabric and the matching Fabric API, then add the Core JAR to your instance's `mods` folder. Add the matching Preset JAR to try the example module. Open KYVERO with **Right Shift** or its button on the title or pause menu.
+1. Install Fabric for the exact Minecraft version of your instance. Use the Loader and Java versions recorded in the release build matrix. [Fabric installer](https://fabricmc.net/use/installer/)
+2. Place the matching Fabric API and `kyvero-core-0.1.2-mc<version>.jar` in that instance's `mods` directory. [Fabric API files](https://modrinth.com/mod/fabric-api/versions)
+3. Optionally add the matching `kyvero-preset-0.1.2-mc<version>.jar`. This Preset requires Core 0.1.2 or newer in the 0.1 series. Restart Minecraft after adding or removing add-ons.
+4. Open KYVERO from the title or pause menu. The default keyboard shortcut is **Right Shift**. In the module list, activate **Example module** to try the Preset with a world open.
 
-| Minecraft | Java | Fabric Loader |
-|---|---:|---:|
-| 1.21.11 | 21 | 0.18.6 |
-| 26.1 | 25 | 0.18.6 |
-| 26.2 | 25 | 0.19.3 |
-| 26.3 | 25 | 0.19.5 |
+KYVERO starts in English. In **Appearance → Language**, choose **Deutsch** or **Game language**. Game language uses German when Minecraft is set to German and English otherwise. Profiles with the previous automatic language setting start in English after the update.
 
-KYVERO starts in English. Choose **Deutsch** or **Game language** in **Appearance → Language**. [Fabric installer](https://fabricmc.net/use/installer/) · [Fabric API files](https://modrinth.com/mod/fabric-api/versions)
+The 0.1.2 preview targets 1.21.11, 26.1, 26.2 and 26.3. Core and Preset run on the client. [Build matrix](docs/build-matrix.md)
 
-## In-game screenshots
+![Empty KYVERO module library in Minecraft](branding/gallery/menu-empty.png)
 
-<img src="menu-empty.png" alt="KYVERO Modules page with an empty module library" width="920">
+[More screenshots](branding/README.md#runtime-gallery) · [Build and test report](docs/build-test.md)
 
-*The module library before installing an add-on.*
+## Make an add-on
 
-| HUD editor | Item selector |
-|---|---|
-| <img src="hud-editor.png" alt="KYVERO HUD editor with a selected Preset widget" width="440"> | <img src="menu-item-picker.png" alt="KYVERO item selector with Minecraft item icons and registry IDs" width="440"> |
-| Position a Preset HUD widget and preview its layout. | Search registry entries, preview item icons, and choose a stable ID. |
+1. Start with the [Preset source](preset-template/) or extract the standalone Preset Template from the local distribution.
+2. Choose the exact Minecraft target. The SDK is `dev.kyvero:kyvero-api:0.1.2-mc<version>` in the supplied Maven directory. The `ModuleProvider` contract stays at API 0.1.1.
+3. Assign a unique Fabric mod ID and module ID. Register through `kyvero:module_provider` and place hooks inside a managed activation scope.
+4. Test with the matching Core, including enable, disable and a restart. [First add-on tutorial](docs/first-addon.md) · [Developer guide](docs/development.md) · [Add-on skill](skills/kyvero-addon/)
 
-## Build or make an add-on
+## FAQ
 
-The complete source archive includes the Core, API, Gradle wrappers, Preset example, and developer documentation. After extracting it, see `docs/build-matrix.md` for builds and `docs/development.md` for add-on development. The release page contains the standalone Preset Template, the per-version SDK, and the build and test report. [Complete source](https://github.com/Vistralyx/kyvero/releases/download/v0.1.1/kyvero-source-0.1.1.zip) · [Release files](https://github.com/Vistralyx/kyvero/releases/tag/v0.1.1)
+**Why is my module list empty?** Core loads modules from compatible add-ons. Install Preset if you want to try an example. Its **Example module** starts disabled.
 
-KYVERO was developed with AI assistance. The build and test report describes the checks performed for this preview. The source archive includes third-party notices. [MIT license](LICENSE)
+**What does Preset do?** Enable **Example module** to see a configurable HUD in a world. Its **Test notification** shortcut defaults to **H**. Open the module's three-dot menu and choose **Settings** to change the HUD and binding.
+
+**Where do my settings go?** KYVERO stores profiles and HUD layouts locally. **Profiles → Automatic profiles** lets you choose which parts of a profile to load when joining a server or world.
+
+## Project resources
+
+- [Changes](CHANGELOG.md) and [contributing](CONTRIBUTING.md)
+- [Brand assets and gallery captions](branding/README.md)
+- [Local release materials](release/README.md)
+- [MIT license](LICENSE) and [third-party notices](docs/licenses.md)

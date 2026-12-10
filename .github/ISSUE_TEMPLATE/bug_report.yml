@@ -1,0 +1,29 @@
+name: Bug report / Fehlerbericht
+description: Report a reproducible KYVERO problem.
+labels: []
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Minecraft, Loader, Fabric API and KYVERO versions
+      placeholder: Minecraft 1.21.11, Loader ..., Fabric API ..., Core 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and expected result
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result and relevant log excerpt
+      description: Remove personal details before sharing logs.
+    validations:
+      required: true
+  - type: input
+    id: graphics
+    attributes:
+      label: Graphics backend, GUI scale, OS and other mods
+      description: Include the exact versions of Sodium or Iris when applicable.

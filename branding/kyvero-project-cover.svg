@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">KYVERO</title>
+  <desc id="description">Cyan KYVERO monogram on navy, with a custom geometric wordmark.</desc>
+  <defs>
+    <linearGradient id="ground" x2="1" y2="1">
+      <stop stop-color="#07121D"/><stop offset="1" stop-color="#102D46"/>
+    </linearGradient>
+    <radialGradient id="blue-halo">
+      <stop stop-color="#258DC9" stop-opacity=".32"/><stop offset="1" stop-color="#258DC9" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="field"><rect x="59" y="59" width="1802" height="962" rx="59"/></clipPath>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ground)"/>
+  <g clip-path="url(#field)">
+    <path d="M40 0V1080 M80 0V1080 M120 0V1080 M160 0V1080 M200 0V1080 M240 0V1080 M280 0V1080 M320 0V1080 M360 0V1080 M400 0V1080 M440 0V1080 M480 0V1080 M520 0V1080 M560 0V1080 M600 0V1080 M640 0V1080 M680 0V1080 M720 0V1080 M760 0V1080 M800 0V1080 M840 0V1080 M880 0V1080 M920 0V1080 M960 0V1080 M1000 0V1080 M1040 0V1080 M1080 0V1080 M1120 0V1080 M1160 0V1080 M1200 0V1080 M1240 0V1080 M1280 0V1080 M1320 0V1080 M1360 0V1080 M1400 0V1080 M1440 0V1080 M1480 0V1080 M1520 0V1080 M1560 0V1080 M1600 0V1080 M1640 0V1080 M1680 0V1080 M1720 0V1080 M1760 0V1080 M1800 0V1080 M1840 0V1080 M1880 0V1080 M0 40H1920 M0 80H1920 M0 120H1920 M0 160H1920 M0 200H1920 M0 240H1920 M0 280H1920 M0 320H1920 M0 360H1920 M0 400H1920 M0 440H1920 M0 480H1920 M0 520H1920 M0 560H1920 M0 600H1920 M0 640H1920 M0 680H1920 M0 720H1920 M0 760H1920 M0 800H1920 M0 840H1920 M0 880H1920 M0 920H1920 M0 960H1920 M0 1000H1920 M0 1040H1920" fill="none" stroke="#96E4FC" opacity=".055"/>
+    <ellipse cx="1478" cy="540" rx="614" ry="821" fill="url(#blue-halo)"/>
+    <g transform="translate(1478 540) scale(5.4)">
+      <rect x="-63" y="-63" width="126" height="126" rx="34" fill="none" stroke="#3B7A9C" stroke-width=".45"/>
+      <rect x="-76" y="-76" width="152" height="152" rx="43" fill="none" stroke="#294D70" stroke-width=".35"/>
+      <path d="M-101 0H-68 M68 0H101 M0-101V-68 M0 68V101" fill="none" stroke="#3C749A" stroke-width=".4"/>
+      <g fill="#96E4FC"><circle cx="-63" cy="0" r="1.6"/><circle cx="0" cy="63" r="1.6"/><circle cx="63" cy="0" r="1.6"/></g>
+    </g>
+  </g>
+  <rect x="59" y="59" width="1802" height="962" rx="59" fill="none" stroke="#325870" stroke-width="2"/>
+  <path d="M121 403.32394366197184h61.29577464788733" fill="none" stroke="#39C9F5" stroke-linecap="round" stroke-width="5.408450704225352"/>
+  <g transform="translate(121 452) scale(1.8028169014084507)"><g fill="none" stroke="#ECF8FF" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel">
+    <path transform="translate(0 0)" d="M4 4V48 M42 4L4 34 M21 21L44 48"/>
+    <path transform="translate(55 0)" d="M4 4L24 25L44 4 M24 25V48"/>
+    <path transform="translate(111 0)" d="M4 4L25 48H28L49 4"/>
+    <path transform="translate(172 0)" d="M42 4H4V48H42 M4 25H35"/>
+    <path transform="translate(227 0)" d="M4 48V4H34L42 11V20L34 27H4 M26 27L45 48"/>
+    <path transform="translate(285 0)" d="M15 4H39L48 13V38L38 48H14L4 38V14Z"/>
+  </g></g>
+  <text x="121" y="605" font-family="Segoe UI, sans-serif" font-size="45" font-weight="500" fill="#ABC6D8">Deine Mods. Dein Menü.</text>
+  <g transform="translate(1208 270) scale(5.4)"><rect x="3" y="3" width="94" height="94" rx="25" fill="#0D2030" stroke="#325870" stroke-width="2"/>
+  <path d="M17 15H30V44L59 15H78L48 46H31V51H49L80 81H61L30 52V81H17Z" fill="#39C9F5"/>
+  <path d="M80 29V17H68" fill="none" stroke="#368AB9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
