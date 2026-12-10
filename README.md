@@ -33,6 +33,12 @@ The 0.1.2 preview targets 1.21.11, 26.1, 26.2 and 26.3. Core and Preset run on t
 
 [More screenshots](branding/README.md#runtime-gallery) · [Build and test report](docs/build-test.md)
 
+## HUD editor walkthrough
+
+[![In Minecraft, the player opens KYVERO, moves the Preset HUD widget, and returns to the world to show its new position](branding/gallery/kyvero-hud-gameplay.gif)](branding/gallery/kyvero-hud-gameplay.mp4)
+
+[Watch the 14-second clip as an MP4](branding/gallery/kyvero-hud-gameplay.mp4).
+
 ## Make an add-on
 
 1. Start with the [Preset source](preset-template/) or extract the standalone Preset Template from the local distribution.
