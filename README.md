@@ -1,4 +1,6 @@
-# KYVERO
+<h1 align="center">
+  <img src="kyvero-wordmark.png" alt="KYVERO" width="640">
+</h1>
 
 <img src="kyvero-mod-icon.png" alt="KYVERO Core Fabric mod icon" width="112" align="right">
 
